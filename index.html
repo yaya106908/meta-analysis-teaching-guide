@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>系統性文獻回顧與統合分析 (SR/MA) 完整教學流程圖與實戰圖表範例</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+
+      --p1: #4f46e5; --p1-bg: #eef2ff; --p1-border: #c7d2fe;
+      --p2: #0284c7; --p2-bg: #e0f2fe; --p2-border: #bae6fd;
+      --p3: #0d9488; --p3-bg: #ccfbf1; --p3-border: #99f6e4;
+      --p4: #d97706; --p4-bg: #fef3c7; --p4-border: #fde68a;
+      --p5: #e11d48; --p5-bg: #ffe4e6; --p5-border: #fecdd3;
+      --p6: #7c3aed; --p6-bg: #ede9fe; --p6-border: #ddd6fe;
+      --p7: #059669; --p7-bg: #d1fae5; --p7-border: #a7f3d0;
+      --p8: #1e293b; --p8-bg: #f1f5f9; --p8-border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 20px 28px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .title-group h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .title-group p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+    .btn-primary { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+
+    /* Top View Switcher */
+    .nav-bar {
+      max-width: 1460px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .main-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+
+    .main-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .main-tab.active {
+      background: var(--surface);
+      color: #1e3a8a;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .case-banner {
+      font-size: 0.82rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Views */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Main Workspace (Flowchart View) */
+    .workspace {
+      max-width: 1460px;
+      margin: 18px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.38fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .flow-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .module-group {
+      position: relative;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 22px 16px 16px;
+      margin-bottom: 16px;
+      background: var(--surface-soft);
+    }
+
+    .module-group:last-child { margin-bottom: 0; }
+
+    .module-label {
+      position: absolute;
+      top: -12px;
+      left: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .arrow-right {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 1.2rem;
+      font-weight: 800;
+      user-select: none;
+    }
+
+    .arrow-down-wrap {
+      display: flex;
+      justify-content: center;
+      margin: -8px 0 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .arrow-down {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .node-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .node-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .node-card.active {
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22), var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .spotlight-mode .node-card:not(.active) { opacity: 0.35; filter: grayscale(0.25); }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .step-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .step-tag { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .node-title { font-size: 0.98rem; font-weight: 800; color: var(--text-main); margin-bottom: 3px; }
+    .node-sub { font-size: 0.79rem; color: var(--text-sub); line-height: 1.45; }
+    .node-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .chip { font-size: 0.69rem; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: #f1f5f9; color: #334155; }
+    .chip-fig { background: #dbeafe; color: #1d4ed8; }
+
+    .theme-1 { border-color: var(--p1-border); } .theme-1.active { border-color: var(--p1); } .theme-1 .step-num { background: var(--p1-bg); color: var(--p1); }
+    .theme-2 { border-color: var(--p2-border); } .theme-2.active { border-color: var(--p2); } .theme-2 .step-num { background: var(--p2-bg); color: var(--p2); }
+    .theme-3 { border-color: var(--p3-border); } .theme-3.active { border-color: var(--p3); } .theme-3 .step-num { background: var(--p3-bg); color: var(--p3); }
+    .theme-4 { border-color: var(--p4-border); } .theme-4.active { border-color: var(--p4); } .theme-4 .step-num { background: var(--p4-bg); color: var(--p4); }
+    .theme-5 { border-color: var(--p5-border); } .theme-5.active { border-color: var(--p5); } .theme-5 .step-num { background: var(--p5-bg); color: var(--p5); }
+    .theme-6 { border-color: var(--p6-border); } .theme-6.active { border-color: var(--p6); } .theme-6 .step-num { background: var(--p6-bg); color: var(--p6); }
+    .theme-7 { border-color: var(--p7-border); } .theme-7.active { border-color: var(--p7); } .theme-7 .step-num { background: var(--p7-bg); color: var(--p7); }
+    .theme-8 { border-color: var(--p8-border); } .theme-8.active { border-color: var(--p8); } .theme-8 .step-num { background: var(--p8-bg); color: var(--p8); }
+
+    .decision-box {
+      margin-top: 12px;
+      background: linear-gradient(90deg, #fff7ed 0%, #fef2f2 100%);
+      border: 1.5px solid #fdba74;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .decision-title { font-weight: 800; color: #9a3412; }
+    .decision-branches { display: flex; flex-wrap: wrap; gap: 6px; }
+    .branch-pill { background: #ffffff; border: 1px solid #fed7aa; color: #7c2d12; padding: 3px 9px; border-radius: 8px; font-weight: 600; font-size: 0.74rem; }
+
+    /* Detail Panel */
+    .detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 96px;
+      overflow: hidden;
+    }
+
+    .progress-track { height: 5px; background: #e2e8f0; width: 100%; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981); transition: width 0.3s ease; }
+
+    .detail-header { padding: 18px 22px; border-bottom: 1px solid var(--border); background: #f8fafc; }
+    .detail-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .detail-step-badge { font-size: 0.76rem; font-weight: 800; padding: 3px 11px; border-radius: 999px; }
+    .stepper-controls { display: flex; gap: 6px; }
+
+    .step-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .step-btn:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; }
+    .step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .detail-title { font-size: 1.25rem; font-weight: 800; color: var(--text-main); }
+    .detail-en { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+    .detail-body { padding: 18px 22px 22px; max-height: calc(100vh - 220px); overflow-y: auto; }
+    .section-block { margin-bottom: 16px; }
+    .section-block:last-child { margin-bottom: 0; }
+    .section-heading { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 7px; }
+
+    .goal-box {
+      background: #f8fafc;
+      border-left: 4px solid #3b82f6;
+      padding: 10px 13px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.87rem;
+    }
+
+    .real-case-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: #0f172a;
+    }
+
+    .real-case-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .real-case-title { font-weight: 800; color: #1d4ed8; font-size: 0.85rem; }
+
+    .jump-fig-btn {
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .jump-fig-btn:hover { background: #1e40af; }
+
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem;
+      background: #ffffff; border: 1px solid #eef2f6; padding: 7px 10px; border-radius: 9px;
+    }
+    .check-icon { color: #059669; font-weight: 900; flex-shrink: 0; }
+
+    .tool-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tool-badge { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; padding: 3px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; }
+
+    .pitfall-box { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 11px; padding: 11px 13px; font-size: 0.84rem; color: #881337; }
+    .pitfall-box strong { display: block; margin-bottom: 3px; color: #be123c; }
+    .teach-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 11px; padding: 11px 13px; font-size: 0.84rem; color: #065f46; }
+    .teach-box strong { display: block; margin-bottom: 3px; color: #047857; }
+
+    /* =========================================
+       GALLERY VIEW (Real Charts & Examples)
+       ========================================= */
+    .gallery-container {
+      max-width: 1460px;
+      margin: 18px auto 48px;
+      padding: 0 24px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sub-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-sub);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .sub-tab:hover { border-color: #93c5fd; color: #1d4ed8; }
+    .sub-tab.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .chart-card.active { display: block; }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .chart-head h2 { font-size: 1.28rem; font-weight: 800; color: #0f172a; }
+    .chart-head p { font-size: 0.86rem; color: var(--text-sub); margin-top: 4px; }
+
+    .teach-callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .callout-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+    }
+
+    .callout-item strong { display: block; color: #1e3a8a; margin-bottom: 4px; }
+
+    /* Simulated-data disclaimer */
+    .sim-banner {
+      max-width: 1460px;
+      margin: 14px auto 0;
+      padding: 0 24px;
+    }
+
+    .sim-banner-inner {
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .sim-note {
+      margin-top: 8px;
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* PRISMA 2020 Diagram Styles (nested, layout-safe) */
+    .prisma-flow {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prisma-section {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .prisma-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .prisma-row {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr;
+      align-items: center;
+    }
+
+    .prisma-down-row {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr;
+      align-items: center;
+      height: 40px;
+    }
+
+    .prisma-down {
+      grid-column: 1 / 2;
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+    }
+
+    .prisma-phase {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      background: #eef2ff;
+      border: 1.5px solid #a5b4fc;
+      color: #3730a3;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 6px;
+    }
+
+    .prisma-box {
+      background: #ffffff;
+      border: 2px solid #3b82f6;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prisma-box.exclude {
+      border-color: #ef4444;
+      background: #fff5f5;
+    }
+
+    .prisma-box.included {
+      border-color: #059669;
+      background: #ecfdf5;
+      width: 100%;
+    }
+
+    .prisma-phase.included-phase { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
+
+    .prisma-box h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .prisma-box.exclude h4 { color: #b91c1c; }
+    .prisma-box.included h4 { color: #065f46; }
+
+    .prisma-box ul {
+      padding-left: 18px;
+      margin-top: 4px;
+      color: #334155;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .prisma-arrow-h {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ef4444;
+    }
+
+
+    /* Forest Plot Table + SVG */
+    .fp-wrap {
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      background: #ffffff;
+    }
+
+    .fp-banner {
+      background: #1e3a5f;
+      color: #ffffff;
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-align: center;
+    }
+
+    .fp-banner.teal { background: #0f5f5c; }
+
+    table.fp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 880px;
+    }
+
+    table.fp-table th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 800;
+      padding: 10px 10px;
+      border-bottom: 2px solid #94a3b8;
+      text-align: center;
+    }
+
+    table.fp-table th:first-child, table.fp-table td:first-child { text-align: left; padding-left: 16px; }
+    table.fp-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.fp-table tr.subhead td {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      text-align: left;
+      padding-left: 16px;
+    }
+
+    table.fp-table tr.subhead.amber td {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    table.fp-table tr.subtotal td {
+      background: #f8fafc;
+      font-weight: 800;
+      border-top: 1.5px solid #cbd5e1;
+    }
+
+    table.fp-table tr.total-row td {
+      background: #fff1f2;
+      font-weight: 800;
+      color: #9f1239;
+      border-top: 2px solid #94a3b8;
+      border-bottom: 2px solid #94a3b8;
+    }
+
+    .fp-footer {
+      padding: 12px 18px;
+      font-size: 0.78rem;
+      color: #475569;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      line-height: 1.65;
+    }
+
+    /* Anatomy toggle highlight */
+    .anatomy-legend {
+      display: none;
+      margin-bottom: 16px;
+      background: #fefce8;
+      border: 1.5px solid #facc15;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+    }
+
+    .anatomy-legend.show { display: block; }
+
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .anatomy-pill {
+      background: #ffffff;
+      border: 1px solid #fde047;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    /* RoB 2 Traffic Light & GRADE Table */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    table.rob-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table.rob-table th {
+      background: #f1f5f9;
+      padding: 8px 6px;
+      border-bottom: 2px solid #cbd5e1;
+      font-weight: 800;
+    }
+
+    table.rob-table td {
+      padding: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    table.rob-table td:first-child { text-align: left; padding-left: 10px; font-weight: 700; }
+
+    .rob-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.75rem; color: #ffffff;
+    }
+    .rob-low { background: #15803d; }
+    .rob-some { background: #f59e0b; }
+    .rob-high { background: #dc2626; }
+
+    table.grade-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+      border: 1px solid #cbd5e1;
+    }
+
+    table.grade-table th {
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 9px 10px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    table.grade-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .grade-mod { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .grade-low { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+
+    .bar-row { margin-bottom: 9px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.77rem; font-weight: 700; margin-bottom: 3px; color: #334155; }
+    .bar-track { height: 18px; border-radius: 6px; overflow: hidden; display: flex; background: #e2e8f0; }
+    .bar-seg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.68rem; font-weight: 800; }
+
+    footer {
+      text-align: center;
+      padding: 18px 24px 36px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace, .dual-grid { grid-template-columns: 1fr; }
+      .detail-panel { position: static; }
+      .detail-body { max-height: none; }
+    }
+
+    @media (max-width: 720px) {
+      .step-row { grid-template-columns: 1fr; }
+      .arrow-right { transform: rotate(90deg); }
+      .prisma-section { grid-template-columns: 1fr; gap: 8px; }
+      .prisma-section.prisma-gap > .prisma-spacer { display: none; }
+      .prisma-phase { writing-mode: horizontal-tb; transform: none; padding: 6px 10px; }
+      .prisma-row { grid-template-columns: 1fr; gap: 4px; }
+      .prisma-arrow-h { transform: rotate(90deg); height: 32px; }
+      .prisma-down-row { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      header { position: static; background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toolbar, .nav-bar, .sub-tabs, .stepper-controls, .jump-fig-btn { display: none !important; }
+      .workspace, .dual-grid { grid-template-columns: 1fr; }
+      .detail-panel { position: static; box-shadow: none; }
+      .detail-body { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>
+          📊 系統性文獻回顧與統合分析 (SR / MA) 完整教學流程圖
+          <span class="title-badge">含教學模擬圖表範例</span>
+        </h1>
+        <p>依循 Cochrane Handbook v6.5 &amp; PRISMA 2020 ｜ 計畫書範例：錐形 vs 圓柱形氣囊氣管內管預防成人全麻術後喉嚨痛 (公開 PROSPERO CRD420261566735)</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="btnPrevTop" title="上一步 (鍵盤 ←)">⬅️ 上一步</button>
+        <button class="btn" id="btnNextTop" title="下一步 (鍵盤 →)">下一步 ➡️</button>
+        <button class="btn" id="btnSpotlight" title="上課簡報聚焦模式">🔦 簡報聚焦</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-bar">
+    <div class="main-tabs" role="tablist">
+      <button class="main-tab active" data-view="flowView">🗺️ 8 步驟教學流程圖</button>
+      <button class="main-tab" data-view="galleryView">📈 實戰圖表範例庫（PRISMA / 森林圖 / 亞組 / RoB 2 / GRADE）</button>
+    </div>
+    <div class="case-banner">📚 教學範例：公開 PROSPERO 計畫書 + 模擬數據（12 篇模擬 RCT，n = 960）</div>
+  </div>
+
+  <div class="sim-banner">
+    <div class="sim-banner-inner">📌 計畫書採公開 PROSPERO 註冊範例 (CRD420261566735，註冊日期 2026/11/12)；本頁所有分析數據與圖表皆為「教學用模擬數據 (Simulated Teaching Dataset)」，非未發表論文原始結果。</div>
+  </div>
+
+  <!-- ================= VIEW 1: INTERACTIVE FLOWCHART ================= -->
+  <section class="view-section active" id="flowView">
+    <main class="workspace">
+      <section class="flow-panel" id="flowPanel" aria-label="統合分析流程圖">
+
+        <div class="module-group">
+          <span class="module-label">模組一｜前期規劃與研究透明化 (Planning &amp; Protocol)</span>
+          <div class="step-row">
+            <button class="node-card theme-1 active" data-step="1">
+              <div class="node-top"><span class="step-num">STEP 1</span><span class="step-tag">起點</span></div>
+              <div class="node-title">界定臨床問題與納入條件</div>
+              <div class="node-sub">建構 PICOS 架構，明確定義主要與次要結局。</div>
+              <div class="node-chips"><span class="chip">PICOS</span><span class="chip">術後 24h 喉嚨痛</span></div>
+            </button>
+            <div class="arrow-right">→</div>
+            <button class="node-card theme-2" data-step="2">
+              <div class="node-top"><span class="step-num">STEP 2</span><span class="step-tag">事前鎖定</span></div>
+              <div class="node-title">撰寫計畫書與國際註冊</div>
+              <div class="node-sub">於正式篩選前完成 PROSPERO 註冊與利益迴避聲明。</div>
+              <div class="node-chips"><span class="chip">CRD420261566735</span><span class="chip">PRISMA-P</span></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="arrow-down-wrap"><div class="arrow-down">↓</div></div>
+
+        <div class="module-group">
+          <span class="module-label">模組二｜系統性搜尋與雙盲篩選 (Search &amp; Screening)</span>
+          <div class="step-row">
+            <button class="node-card theme-3" data-step="3">
+              <div class="node-top"><span class="step-num">STEP 3</span><span class="step-tag">8 大資料庫</span></div>
+              <div class="node-title">系統性文獻檢索與去重</div>
+              <div class="node-sub">跨庫檢索 920 筆（模擬），經自動化與人工去重 340 筆，餘 580 筆。</div>
+              <div class="node-chips"><span class="chip">MeSH + Free Text</span><span class="chip">Zotero 10</span></div>
+            </button>
+            <div class="arrow-right">→</div>
+            <button class="node-card theme-4" data-step="4">
+              <div class="node-top"><span class="step-num">STEP 4</span><span class="step-tag">雙人獨立</span></div>
+              <div class="node-title">兩階段篩選與 PRISMA 流程</div>
+              <div class="node-sub">初篩排除 558 篇、全文審 22 篇、最終納入 12 篇模擬 RCT。</div>
+              <div class="node-chips"><span class="chip chip-fig">📊 附 Fig 1 範例</span><span class="chip">PRISMA 2020</span></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="arrow-down-wrap"><div class="arrow-down">↓</div></div>
+
+        <div class="module-group">
+          <span class="module-label">模組三｜資料萃取、品質評讀與統計整合 (Appraisal &amp; Statistics)</span>
+          <div class="step-row">
+            <button class="node-card theme-5" data-step="5">
+              <div class="node-top"><span class="step-num">STEP 5</span><span class="step-tag">雙人核對</span></div>
+              <div class="node-title">數據萃取與偏差風險評讀</div>
+              <div class="node-sub">提取 12 篇模擬 RCT 基線與結局，完成 RoB 2 交通號誌圖評讀。</div>
+              <div class="node-chips"><span class="chip chip-fig">📊 附 RoB 2 範例</span><span class="chip">3 低 / 6 疑慮 / 3 高</span></div>
+            </button>
+            <div class="arrow-right">→</div>
+            <button class="node-card theme-6" data-step="6">
+              <div class="node-top"><span class="step-num">STEP 6</span><span class="step-tag">R metafor</span></div>
+              <div class="node-title">統合分析統計與森林圖</div>
+              <div class="node-sub">REML 隨機效應合併 RR = 0.72 [0.56–0.92]，NNT = 10（模擬）。</div>
+              <div class="node-chips"><span class="chip chip-fig">📊 附 Fig 2 &amp; 3 範例</span><span class="chip">I² = 0.0%</span></div>
+            </button>
+          </div>
+
+          <div class="decision-box">
+            <div class="decision-title">🧭 實戰統計決策示範：</div>
+            <div class="decision-branches">
+              <span class="branch-pill">雙零試驗 (Study D) → RR 主分析權重 0%、另做 RD 敏感度</span>
+              <span class="branch-pill">k = 5 &lt; 10 → 不做 Egger，改用 ROB-ME</span>
+              <span class="branch-pill">亞組差異 → 看 P_interaction = 0.093</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arrow-down-wrap"><div class="arrow-down">↓</div></div>
+
+        <div class="module-group">
+          <span class="module-label">模組四｜證據確定性評估與論文發表 (GRADE &amp; Reporting)</span>
+          <div class="step-row">
+            <button class="node-card theme-7" data-step="7">
+              <div class="node-top"><span class="step-num">STEP 7</span><span class="step-tag">證據分級</span></div>
+              <div class="node-title">GRADE 證據品質評估</div>
+              <div class="node-sub">以 25% RRR 門檻評定 24h / PACU / 6h 均為中等品質（模擬示範）。</div>
+              <div class="node-chips"><span class="chip chip-fig">📊 附 SoF 表範例</span><span class="chip">⊕⊕⊕◯ 中等</span></div>
+            </button>
+            <div class="arrow-right">→</div>
+            <button class="node-card theme-8" data-step="8">
+              <div class="node-top"><span class="step-num">STEP 8</span><span class="step-tag">完稿投稿</span></div>
+              <div class="node-title">論文撰寫與透明揭露</div>
+              <div class="node-sub">PRISMA 27 項查核、計畫偏離聲明、AI 輔助揭露與臨床轉譯。</div>
+              <div class="node-chips"><span class="chip">Protocol Diff</span><span class="chip">ICMJE AI 聲明</span></div>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="detail-panel" aria-live="polite">
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 12.5%;"></div></div>
+        <div class="detail-header">
+          <div class="detail-meta">
+            <span class="detail-step-badge" id="detailBadge">STEP 1 / 8</span>
+            <div class="stepper-controls">
+              <button class="step-btn" id="btnPrev">← 上一步</button>
+              <button class="step-btn" id="btnNext">下一步 →</button>
+            </div>
+          </div>
+          <h2 class="detail-title" id="detailTitle"></h2>
+          <div class="detail-en" id="detailEn"></div>
+        </div>
+        <div class="detail-body" id="detailBody"></div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ================= VIEW 2: REAL CHART EXAMPLES GALLERY ================= -->
+  <section class="view-section" id="galleryView">
+    <div class="gallery-container">
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-chart="chartPrisma">📋 圖 1：PRISMA 2020 流程圖</button>
+        <button class="sub-tab" data-chart="chartForest">🌲 圖 2：主要結局森林圖 (24h POST)</button>
+        <button class="sub-tab" data-chart="chartSubgroup">🔀 圖 3：手術擺位亞組分析森林圖</button>
+        <button class="sub-tab" data-chart="chartRobGrade">🚦 圖 4：RoB 2 交通號誌圖 ＋ GRADE 總表</button>
+      </div>
+
+      <!-- CHART 1: PRISMA 2020 -->
+      <article class="chart-card active" id="chartPrisma">
+        <div class="chart-head">
+          <div>
+            <h2>圖 1. PRISMA 2020 文獻篩選流程圖（教學模擬範例）</h2>
+            <p>完整呈現 8 大資料庫與註冊平台檢索（920 筆）→ 多層去重（340 筆）→ 題名摘要初篩（580 筆）→ 全文資格審查（22 篇）→ 最終納入 12 篇模擬 RCT。</p>
+            <div class="sim-note">📌 計畫書採公開 PROSPERO 註冊範例 (CRD420261566735)；本頁所有分析數據與圖表皆為「教學用模擬數據 (Simulated Teaching Dataset)」，非未發表論文原始結果</div>
+          </div>
+          <button class="step-btn" onclick="openStepFromGallery(4)">← 回到 Step 4 流程解說</button>
+        </div>
+
+        <div class="prisma-flow">
+
+          <!-- ===== Section 1: IDENTIFICATION ===== -->
+          <div class="prisma-section">
+            <div class="prisma-phase">IDENTIFICATION</div>
+            <div class="prisma-col">
+              <div class="prisma-row">
+                <div class="prisma-box">
+                  <h4>資料庫與註冊平台檢索識別 (n = 920)</h4>
+                  <ul>
+                    <li>PubMed: <strong>125</strong> ｜ Embase: <strong>280</strong></li>
+                    <li>Cochrane CENTRAL: <strong>85</strong> ｜ CINAHL: <strong>55</strong></li>
+                    <li>ClinicalTrials.gov: <strong>50</strong> ｜ WHO ICTRP: <strong>25</strong></li>
+                    <li>CNKI (中國知網): <strong>40</strong> ｜ Google Scholar: <strong>260</strong></li>
+                  </ul>
+                </div>
+                <div class="prisma-arrow-h">→</div>
+                <div class="prisma-box exclude">
+                  <h4>移除重複文獻 (n = 340)</h4>
+                  <ul>
+                    <li>自動化電子比對剔除：<strong>295 篇</strong></li>
+                    <li>臨床試驗註冊號交叉比對與人工查核：<strong>45 篇</strong></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cross-section down arrow (aligned to main column) -->
+          <div class="prisma-section prisma-gap">
+            <div class="prisma-spacer"></div>
+            <div class="prisma-down-row"><div class="prisma-down"><svg width="22" height="34" viewBox="0 0 22 34" aria-hidden="true"><rect x="8" y="0" width="6" height="22" rx="1" fill="#3b82f6"/><polygon points="0,20 22,20 11,34" fill="#3b82f6"/></svg></div></div>
+          </div>
+
+          <!-- ===== Section 2: SCREENING ===== -->
+          <div class="prisma-section">
+            <div class="prisma-phase">SCREENING</div>
+            <div class="prisma-col">
+              <div class="prisma-row">
+                <div class="prisma-box">
+                  <h4>題名與摘要初篩 (n = 580)</h4>
+                  <p>由兩位審查員獨立雙盲篩選，分歧交第三人仲裁，最終 100% 由人類研究員判定。</p>
+                </div>
+                <div class="prisma-arrow-h">→</div>
+                <div class="prisma-box exclude">
+                  <h4>初篩排除 (n = 558)</h4>
+                  <p>明顯不符合 PICOS 條件（非成人手術、非氣囊形狀比較、體外模型或綜述等）。</p>
+                </div>
+              </div>
+
+              <div class="prisma-down-row"><div class="prisma-down"><svg width="22" height="34" viewBox="0 0 22 34" aria-hidden="true"><rect x="8" y="0" width="6" height="22" rx="1" fill="#3b82f6"/><polygon points="0,20 22,20 11,34" fill="#3b82f6"/></svg></div></div>
+
+              <div class="prisma-row">
+                <div class="prisma-box">
+                  <h4>尋求獲取全文報告 (n = 22)</h4>
+                  <p>含 19 篇期刊論文、1 篇學位論文、2 篇會議摘要。</p>
+                </div>
+                <div class="prisma-arrow-h">→</div>
+                <div class="prisma-box exclude">
+                  <h4>無法獲取全文 (n = 0)</h4>
+                  <p>所有候選文獻 100% 成功取得全文進行審查。</p>
+                </div>
+              </div>
+
+              <div class="prisma-down-row"><div class="prisma-down"><svg width="22" height="34" viewBox="0 0 22 34" aria-hidden="true"><rect x="8" y="0" width="6" height="22" rx="1" fill="#3b82f6"/><polygon points="0,20 22,20 11,34" fill="#3b82f6"/></svg></div></div>
+
+              <div class="prisma-row">
+                <div class="prisma-box">
+                  <h4>全文資格審查 (n = 22)</h4>
+                  <p>依預設 PICOS 階層（設計 → 族群 → 對照 → 結局）逐篇查驗。</p>
+                </div>
+                <div class="prisma-arrow-h">→</div>
+                <div class="prisma-box exclude">
+                  <h4>全文排除與明確原因 (n = 10)</h4>
+                  <ul>
+                    <li>非隨機觀察性研究：<strong>n = 1</strong></li>
+                    <li>ICU 長期機械通氣 ≥48h：<strong>n = 4</strong></li>
+                    <li>對照組不符：<strong>n = 1</strong></li>
+                    <li>未通報術後氣道症狀結局：<strong>n = 4</strong></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cross-section down arrow (aligned to main column) -->
+          <div class="prisma-section prisma-gap">
+            <div class="prisma-spacer"></div>
+            <div class="prisma-down-row"><div class="prisma-down"><svg width="22" height="34" viewBox="0 0 22 34" aria-hidden="true"><rect x="8" y="0" width="6" height="22" rx="1" fill="#059669"/><polygon points="0,20 22,20 11,34" fill="#059669"/></svg></div></div>
+          </div>
+
+          <!-- ===== Section 3: INCLUDED ===== -->
+          <div class="prisma-section">
+            <div class="prisma-phase included-phase">INCLUDED</div>
+            <div class="prisma-col">
+              <div class="prisma-box included">
+                <h4>最終納入系統性文獻回顧與統合分析：12 篇模擬 RCT</h4>
+                <p>共隨機分配 <strong>980 名</strong>成年全麻手術病患，<strong>960 名</strong>完成分析（錐形氣囊組 480 人 vs 圓柱形氣囊組 480 人）；其中 6 篇模擬 RCT（Study A–F，n = 536）納入排定術後 24 小時喉嚨痛主要統合分析。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="teach-callout-grid">
+          <div class="callout-item">
+            <strong>🎓 教學重點 1：數字必須完全閉合</strong>
+            請帶學生驗算：<code>125+280+85+55+50+25+40+260 = 920</code>；<code>295 + 45 = 340</code>；<code>920 − 340 = 580</code>；<code>580 − 558 = 22</code>；<code>22 − 0 = 22</code>；<code>22 − 10 = 12</code>。審稿人拿到 PRISMA 圖第一件事就是加減驗算！
+          </div>
+          <div class="callout-item">
+            <strong>🎓 教學重點 2：灰色文獻的價值</strong>
+            計畫書事前規劃納入 CNKI、試驗註冊平台與 Google Scholar；本模擬範例中 1 篇學位論文與 2 篇會議摘要即來自灰色文獻，示範「不設語言限制＋納入灰文獻」可降低發表偏差。
+          </div>
+          <div class="callout-item">
+            <strong>🎓 教學重點 3：全文排除一定要列原因</strong>
+            題名摘要排除不需逐篇寫理由，但「全文審查階段排除的 10 篇」必須依階層清楚分類並附補充表 S3。
+          </div>
+        </div>
+      </article>
+
+      <!-- CHART 2: FOREST PLOT (PRIMARY 24h POST) -->
+      <article class="chart-card" id="chartForest">
+        <div class="chart-head">
+          <div>
+            <h2>圖 2. 主要結局森林圖：排定術後 24 小時喉嚨痛 (Scheduled 24h POST)</h2>
+            <p>隨機效應模型 (REML) ｜ 6 篇模擬 RCT（5 篇具資訊，n = 536）｜ RR &lt; 1.0 代表有利於錐形氣囊</p>
+            <div class="sim-note">📌 計畫書採公開 PROSPERO 註冊範例 (CRD420261566735)；本頁所有分析數據與圖表皆為「教學用模擬數據 (Simulated Teaching Dataset)」，非未發表論文原始結果</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="step-btn" id="btnAnatomy" style="background:#fef9c3; border-color:#facc15; color:#854d0e;">🔍 顯示「森林圖構造拆解」教學標註</button>
+            <button class="step-btn" onclick="openStepFromGallery(6)">← 回到 Step 6 流程解說</button>
+          </div>
+        </div>
+
+        <div class="anatomy-legend" id="anatomyLegend">
+          <strong>🧭 新手 1 分鐘看懂森林圖 5 大元素（上課直接照著指給學員看）：</strong>
+          <div class="anatomy-grid">
+            <div class="anatomy-pill"><strong>1. 藍色方塊 (點估計與權重)</strong>：方塊位置＝該篇 RR；方塊越大＝樣本/事件多、權重越高（如 Study A 佔 46.25%）。</div>
+            <div class="anatomy-pill"><strong>2. 橫線 (95% 信賴區間)</strong>：線越短代表估計越精確；橫線若「跨過虛線 1」，代表該單篇本身未達統計顯著。</div>
+            <div class="anatomy-pill"><strong>3. 中央虛線 (無效線 RR = 1)</strong>：線左邊＝有利於錐形氣囊；線右邊＝有利於圓柱形氣囊。</div>
+            <div class="anatomy-pill"><strong>4. 紅色菱形 (合併效應量)</strong>：中心＝合併 RR (0.72)，左右頂點＝95% CI (0.56–0.92)，完全在 1 左側 → 顯著有效！</div>
+            <div class="anatomy-pill"><strong>5. 底部紅線 (95% 預測區間 PI)</strong>：預測「未來新做一篇類似研究」可能落點；本模擬資料 τ² = 0，故 PI 與 CI 同為 (0.56–0.92)。若 τ² &gt; 0，PI 會比 CI 更寬。</div>
+          </div>
+        </div>
+
+        <div class="fp-wrap">
+          <div class="fp-banner">Figure 2: Forest Plot of Tapered vs. Cylindrical Cuffs on Scheduled 24-Hour Postoperative Sore Throat</div>
+          <table class="fp-table">
+            <thead>
+              <tr>
+                <th>Study or Subgroup</th>
+                <th>Year</th>
+                <th>Tapered (e/N)</th>
+                <th>Cylindrical (e/N)</th>
+                <th>Weight</th>
+                <th style="width:320px;">Risk Ratio [95% CI] (Log Scale)</th>
+                <th>Risk Ratio [95% CI]</th>
+              </tr>
+            </thead>
+            <tbody id="forestBody"></tbody>
+          </table>
+          <div class="fp-footer">
+            <strong>Heterogeneity:</strong> τ² = 0.0000; Q = 3.75, df = 4 (<em>P</em> = 0.440); <strong>I² = 0.0%</strong> ｜
+            <strong>Test for overall effect:</strong> Z = −2.67 (<em>P</em> = 0.0075) ｜
+            <strong>ARR = 10.3%</strong>，<strong>NNT = 10</strong> ｜
+            <strong>Leave-one-out（排除 Study A）：</strong>RR 0.79 [0.57, 1.11]，<em>P</em> = 0.1762<br>
+            <em>註：Study D 兩組皆為 0/35（雙零事件），依 Cochrane 規範於比值主分析不貢獻權重（0.00%），並另以風險差 (RD) 進行敏感度分析。</em><br>
+            <em>📌 教學用模擬數據 (Simulated Teaching Dataset)，非未發表論文原始結果。</em>
+          </div>
+        </div>
+
+        <div class="teach-callout-grid">
+          <div class="callout-item">
+            <strong>🎓 教學重點 1：這就是統合分析「集少成多」的威力</strong>
+            看單篇：6 篇中只有 Study A 單篇顯著（0.64 [0.44, 0.91]），Study B 略跨 1（0.66 [0.40, 1.06]）；但合併後總效應 RR = 0.72 [0.56, 0.92]（P = 0.0075）精確度大幅提升！
+          </div>
+          <div class="callout-item">
+            <strong>🎓 教學重點 2：雙零事件 (Double-zero) 怎麼教？</strong>
+            Study D 兩組都是 0/35，無法計算相對風險比 (0/0 無定義)，所以森林圖呈現 <code>Not estimable</code>（權重 0%），但仍保留於表列與總樣本數 (n = 536) 中。
+          </div>
+          <div class="callout-item">
+            <strong>🎓 教學重點 3：敏感度分析（留一法）的警覺</strong>
+            因為 Study A 一篇就佔 46.25% 權重，若用留一法剔除它，RR 變成 0.79 [0.57, 1.11]（P = 0.1762）失去顯著，這也是 GRADE 不精確性降級的原因之一。
+          </div>
+        </div>
+      </article>
+
+      <!-- CHART 3: SUBGROUP FOREST PLOT -->
+      <article class="chart-card" id="chartSubgroup">
+        <div class="chart-head">
+          <div>
+            <h2>圖 3. 手術擺位亞組分析森林圖（仰臥中立位 vs 非中立體位）</h2>
+            <p>教學經典教材：示範「一組顯著、一組不顯著」為何<strong>不能</strong>直接宣稱亞組間存在顯著差異！</p>
+            <div class="sim-note">📌 計畫書採公開 PROSPERO 註冊範例 (CRD420261566735)；本頁所有分析數據與圖表皆為「教學用模擬數據 (Simulated Teaching Dataset)」，非未發表論文原始結果</div>
+          </div>
+          <button class="step-btn" onclick="openStepFromGallery(6)">← 回到 Step 6 流程解說</button>
+        </div>
+
+        <div class="fp-wrap">
+          <div class="fp-banner teal">Figure 3: Subgroup Analysis by Surgical Position on 24-Hour Postoperative Sore Throat (REML)</div>
+          <table class="fp-table">
+            <thead>
+              <tr>
+                <th>Subgroup &amp; Study</th>
+                <th>Position</th>
+                <th>Tapered (e/N)</th>
+                <th>Cylindrical (e/N)</th>
+                <th>Weight</th>
+                <th style="width:320px;">Risk Ratio [95% CI] (Log Scale)</th>
+                <th>RR [95% CI]</th>
+              </tr>
+            </thead>
+            <tbody id="subgroupBody"></tbody>
+          </table>
+          <div class="fp-footer">
+            <strong>Test for subgroup differences (REML meta-regression):</strong> Q<sub>M</sub> (df = 1) = 2.83, <strong><em>P</em><sub>interaction</sub> = 0.0927</strong>（未達 0.05 顯著水準，僅屬探索性／假說生成發現）<br>
+            <em>📌 教學用模擬數據 (Simulated Teaching Dataset)，非未發表論文原始結果。</em>
+          </div>
+        </div>
+
+        <div class="teach-callout-grid">
+          <div class="callout-item" style="border-left-color:#dc2626;">
+            <strong>🔥 最重要的統計避坑金句（必考題！）</strong>
+            仰臥中立位 RR = 0.63 [0.48, 0.84] (P = 0.0016, 顯著)，非中立體位 RR = 1.01 [0.63, 1.62] (P = 0.9564, 不顯著)。<strong>千萬不能因此說「兩組療效有顯著差異」！</strong>必須看亞組間交互作用檢定 <code>Q_M = 2.83, P_interaction = 0.0927</code>，未達顯著，只能寫成「探索性假說生成」。
+          </div>
+          <div class="callout-item" style="border-left-color:#0d9488;">
+            <strong>🎓 教學重點：嚴守 PROSPERO 計畫偏離揭露</strong>
+            模擬情境：若計畫書事前僅規劃依「頭頸姿勢」分組，但資料中僅 1 篇頭頸伸展（Study E，未達 ≥2 篇合併門檻），便須在論文中透明聲明「將側臥位 (Study F) 探索性併入非中立體位」屬於計畫偏離，這才是正確的學術誠信做法。
+          </div>
+        </div>
+      </article>
+
+      <!-- CHART 4: ROB 2 + GRADE -->
+      <article class="chart-card" id="chartRobGrade">
+        <div class="chart-head">
+          <div>
+            <h2>圖 4. Cochrane RoB 2 偏差風險評讀 ＋ GRADE 實證結果總表 (SoF)</h2>
+            <p>完整示範如何將「單篇研究品質 (RoB 2)」銜接到「每個結局的整體證據確定性 (GRADE)」。</p>
+            <div class="sim-note">📌 計畫書採公開 PROSPERO 註冊範例 (CRD420261566735)；本頁所有分析數據與圖表皆為「教學用模擬數據 (Simulated Teaching Dataset)」，非未發表論文原始結果</div>
+          </div>
+          <button class="step-btn" onclick="openStepFromGallery(7)">← 回到 Step 7 流程解說</button>
+        </div>
+
+        <div class="dual-grid">
+          <!-- Left: RoB 2 Traffic Light + Summary Bars -->
+          <div>
+            <h3 style="font-size:0.98rem; margin-bottom:10px; color:#0f172a;">🚦 Cochrane RoB 2 交通號誌圖（N = 12 篇模擬 RCT）</h3>
+            <table class="rob-table">
+              <thead>
+                <tr>
+                  <th>Study / Trial</th>
+                  <th title="Randomisation">D1</th>
+                  <th title="Deviations">D2</th>
+                  <th title="Missing Data">D3</th>
+                  <th title="Measurement">D4</th>
+                  <th title="Selection">D5</th>
+                  <th>Overall</th>
+                </tr>
+              </thead>
+              <tbody id="robBody"></tbody>
+            </table>
+
+            <div style="margin-top:16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px 14px;">
+              <div style="font-size:0.82rem; font-weight:800; margin-bottom:10px; color:#1e293b;">📊 各領域偏差風險比例摘要 (Fig S1B)</div>
+              <div id="robBars"></div>
+              <div id="robLegend" style="display:flex; flex-wrap:wrap; gap:14px; font-size:0.74rem; margin-top:8px; font-weight:700;"></div>
+            </div>
+          </div>
+
+          <!-- Right: GRADE SoF Table -->
+          <div>
+            <h3 style="font-size:0.98rem; margin-bottom:10px; color:#0f172a;">🏅 Table 2. GRADE 實證結果總表 (Summary of Findings)｜教學模擬示範</h3>
+            <table class="grade-table">
+              <thead>
+                <tr>
+                  <th>臨床結局 (Outcomes)</th>
+                  <th>對照組風險</th>
+                  <th>合併 RR (95% CI)</th>
+                  <th>絕對效益 / NNT</th>
+                  <th>人數 (篇數)</th>
+                  <th>GRADE 等級</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>主要：排定術後 24h 喉嚨痛</strong></td>
+                  <td>36.6%</td>
+                  <td><strong>0.72</strong><br>(0.56–0.92)</td>
+                  <td>ARR −10.3%<br><strong>NNT = 10</strong></td>
+                  <td>536<br>(6 RCT, 5 具資訊)</td>
+                  <td><span class="grade-badge grade-mod">⊕⊕⊕◯ 中等</span><br><small style="color:#64748b;">不精確性 −1</small></td>
+                </tr>
+                <tr>
+                  <td><strong>次要：PACU 早期喉痛 (0–2h)</strong></td>
+                  <td>44.0%</td>
+                  <td><strong>0.71</strong><br>(0.58–0.87)</td>
+                  <td>ARR −12.8%<br><strong>NNT = 8</strong></td>
+                  <td>660<br>(9 RCT)</td>
+                  <td><span class="grade-badge grade-mod">⊕⊕⊕◯ 中等</span><br><small style="color:#64748b;">不精確性 −1</small></td>
+                </tr>
+                <tr>
+                  <td><strong>次要：術後 6h 喉嚨痛</strong></td>
+                  <td>48.0%</td>
+                  <td><strong>0.65</strong><br>(0.52–0.81)</td>
+                  <td>ARR −16.8%<br><strong>NNT = 6</strong></td>
+                  <td>480<br>(5 RCT)</td>
+                  <td><span class="grade-badge grade-mod">⊕⊕⊕◯ 中等</span><br><small style="color:#64748b;">不精確性 −1</small></td>
+                </tr>
+                <tr>
+                  <td><strong>次要：術後 12–24h 聲音沙啞</strong></td>
+                  <td>24.0%</td>
+                  <td>0.86<br>(0.67–1.10)</td>
+                  <td>ARR −3.4%<br>(無顯著差異)</td>
+                  <td>560<br>(7 RCT, 6 具資訊)</td>
+                  <td><span class="grade-badge grade-low">⊕⊕◯◯ 低</span><br><small style="color:#64748b;">不精確性 −2</small></td>
+                </tr>
+                <tr>
+                  <td><strong>次要：術後 12–24h 吞嚥困難</strong></td>
+                  <td>12.0%</td>
+                  <td>0.74<br>(0.32–1.71)</td>
+                  <td>ARR −3.1%<br>(無顯著差異)</td>
+                  <td>200<br>(4 RCT, 3 具資訊)</td>
+                  <td><span class="grade-badge grade-low">⊕⊕◯◯ 低</span><br><small style="color:#64748b;">不精確性 −2</small></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="sim-note">📌 上表所有結局數值（含次要結局）皆為教學模擬示範，ARR = 對照組風險 × (1 − RR)，NNT = 1 / ARR 無條件進位。</div>
+
+            <div class="callout-item" style="margin-top:14px; border-left-color:#059669; background:#ecfdf5;">
+              <strong>🎓 GRADE 教學核心：為什麼 24h 喉痛 P = 0.0075 卻不是「高品質」？</strong>
+              雖然 24h 主分析中低風險試驗（Study A、B、F）佔 79.7% 權重（偏差風險不降級），但因：(1) 總人數 N = 536 未達最佳資訊量（OIS ≈ 810，依對照組 36.6%、25% RRR、α = 0.05、power 80% 計算）；(2) 95% CI 上界 0.92 跨過 25% RRR 臨床門檻 (RR 0.75)；(3) 留一法排除 Study A 即失顯著 (P = 0.1762)，因此依 GRADE 嚴謹降級為「中等品質 (⊕⊕⊕◯)」。
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    系統性文獻回顧與統合分析 (SR/MA) 互動教學流程圖 ｜ 計畫書架構參考公開 PROSPERO 註冊 CRD420261566735 ｜ 所有分析數據與圖表皆為教學用模擬數據 (Simulated Teaching Dataset)
+  </footer>
+
+  <script>
+    // ================= 1. STEP DATA (WITH REAL CASE EXAMPLES) =================
+    const STEPS = [
+      {
+        id: 1,
+        badgeColor: { bg: "#eef2ff", text: "#4f46e5" },
+        title: "界定臨床問題與納入條件",
+        en: "Step 1: Formulating the Research Question & Eligibility (PICOS)",
+        goal: "將臨床疑問轉化為邊界明確的 PICOS 架構，鎖定主要結局指標並完成查重。",
+        realCase: {
+          text: "（依公開 PROSPERO 計畫書 CRD420261566735 之 PICOS 架構）<br><strong>P：</strong>≥18 歲全身麻醉插管成年手術病患（排除兒科、ICU 長期通氣）。<br><strong>I vs C：</strong>錐形氣囊 (Tapered cuff) vs 標準圓柱形氣囊 (Cylindrical cuff) 氣管內管。<br><strong>O：</strong>主要結局嚴格限定「排定術後 24 小時喉嚨痛 (Scheduled 24-h POST)」；次要為 PACU、6h 喉痛、聲音沙啞、吞嚥困難。<br><strong>S：</strong>僅納入 RCT。"
+        },
+        checklist: [
+          "明確定義 P、I、C、O、S 五大要素與排除條件。",
+          "預檢索確認既有 RCT 數量足夠，且與已發表或已註冊之既有綜述具差異化。",
+          "明確界定主要結局的時間窗（避免事後挑選顯著時點）。"
+        ],
+        tools: ["PICOS 框架", "PubMed 預檢索", "PROSPERO 查重"],
+        pitfall: "沒有事前鎖定「主要結局時間點」（例如把 1h、6h、24h、累積發生率混為一談），會導致臨床與統計定義混雜。",
+        teachTip: "讓學員看本案的 P 與 O：為什麼排除 ICU 病人？因為 ICU 的 VAP 機轉與手術室短時間黏膜壓迫喉痛完全不同！"
+      },
+      {
+        id: 2,
+        badgeColor: { bg: "#e0f2fe", text: "#0284c7" },
+        title: "撰寫計畫書與國際註冊",
+        en: "Step 2: Protocol Development & PROSPERO Registration",
+        goal: "在正式檢索與篩選開始前完成國際前瞻註冊，鎖定統計模型、亞組分析與利益迴避規則。",
+        realCase: {
+          text: "於 <strong>2026/11/12</strong> 完成 PROSPERO 公開註冊（<code>CRD420261566735</code>），於正式檢索與篩選前即事前鎖定：多資料庫檢索策略、<strong>REML + HKSJ</strong> 隨機效應模型、<strong>k &lt; 10 改採 ROB-ME</strong> 評估缺漏證據偏誤、<strong>GRADE</strong> 證據分級，以及事前利益迴避原則：<strong>若團隊成員為任一納入 RCT 之作者，該成員須全程迴避該篇之篩選、萃取、RoB 2 與 GRADE 評定，並由獨立第三人仲裁</strong>。"
+        },
+        checklist: [
+          "依 PRISMA-P 擬定檢索庫、統計模型（REML + HKSJ）、亞組與敏感度分析。",
+          "正式篩選前取得 PROSPERO 註冊號（CRD 編號）。",
+          "事前揭露團隊成員利益衝突與獨立仲裁機制。"
+        ],
+        tools: ["PROSPERO", "PRISMA-P", "利益衝突迴避機制"],
+        pitfall: "做完統計才補註冊，或未事前規劃「若團隊成員是納入 RCT 作者該如何迴避」，在國際高分期刊審查時極易被質疑偏誤。",
+        teachTip: "直接秀出公開 PROSPERO 紀錄中的利益衝突與迴避條款，是最好的學術倫理示範教材！"
+      },
+      {
+        id: 3,
+        badgeColor: { bg: "#ccfbf1", text: "#0d9488" },
+        title: "系統性文獻檢索與去重",
+        en: "Step 3: Comprehensive Literature Search & Deduplication",
+        goal: "以高敏感度策略橫跨多資料庫與灰文獻，完整記錄檢索日期、布林式與去重流程。",
+        realCase: {
+          text: "（模擬數據）橫跨 <strong>8 大資料庫與註冊平台</strong>（PubMed 125、Embase 280、CENTRAL 85、CINAHL 55、ClinicalTrials.gov 50、WHO ICTRP 25、CNKI 40、Google Scholar 260），共獲 <strong>920 筆</strong>；匯入書目管理軟體經自動化電子比對剔除 295 篇、註冊號與人工查核剔除 45 篇（共去重 340 篇），餘 <strong>580 篇</strong>。"
+        },
+        checklist: [
+          "結合控制詞彙（MeSH / Emtree）與自由詞，採「氣管內管 AND 氣囊形狀」高敏感度交集。",
+          "刻意不加結局關鍵詞（避免漏掉只把喉痛放次要結局的試驗）。",
+          "不限語言並納入灰文獻（學位論文、會議摘要、試驗註冊平台）。"
+        ],
+        tools: ["8 大生物醫學資料庫", "MeSH / Emtree", "Zotero 10", "Python 自動去重"],
+        pitfall: "在檢索式裡硬加「AND sore throat」，往往會漏掉主結局測氣囊壓力、只在表 3 順帶報告喉嚨痛的重要 RCT！",
+        teachTip: "問學員一個好問題：「為什麼本案檢索式刻意不放『喉嚨痛』這個關鍵字？」藉此點破高敏感度檢索的核心心法。"
+      },
+      {
+        id: 4,
+        badgeColor: { bg: "#fef3c7", text: "#d97706" },
+        title: "兩階段篩選與 PRISMA 流程圖",
+        en: "Step 4: Two-Stage Screening & PRISMA 2020 Flow Diagram",
+        goal: "透過雙人獨立篩選與明確全文排除紀錄，產出數字完全閉合的 PRISMA 2020 流程圖。",
+        realCase: {
+          text: "（模擬數據）580 篇經雙人獨立初篩排除 558 篇 → 22 篇全數取得全文審查（含 19 期刊、1 學位論文、2 會議摘要，無法獲取 0 篇）→ 依 PICOS 階層排除 10 篇（非隨機 1、ICU 長期通氣 ≥48h 4、對照組不符 1、未通報氣道症狀結局 4）→ 最終納入 <strong>12 篇模擬 RCT（980 人隨機、960 人分析：錐形 480 vs 圓柱形 480）</strong>。",
+          chartId: "chartPrisma",
+          chartLabel: "📊 開啟圖 1：PRISMA 2020 流程圖範例"
+        },
+        checklist: [
+          "兩位審查員獨立完成題名/摘要初篩與全文資格審查，分歧交第三人仲裁。",
+          "全文排除的每一篇都記錄精確理由與原文出處（Table S3）。",
+          "繪製標準 PRISMA 2020 流程圖並反覆驗算加減閉合。"
+        ],
+        tools: ["Zotero / Rayyan", "PRISMA 2020 Flow Diagram", "雙人獨立＋第三人仲裁"],
+        pitfall: "只看摘要說「randomized」就誤納！本模擬範例中全文審查排除的 1 篇「非隨機觀察性研究」，正是摘要寫隨機、全文其實依醫師偏好分組的典型情境。",
+        teachTip: "點上方藍色按鈕切換到「圖 1：PRISMA 2020 流程圖」，帶學生現場驗算每個框框的加減法！"
+      },
+      {
+        id: 5,
+        badgeColor: { bg: "#ffe4e6", text: "#e11d48" },
+        title: "數據萃取與偏差風險評讀",
+        en: "Step 5: Data Extraction & Cochrane RoB 2 Assessment",
+        goal: "雙人提取基線與結局數據（含向原作者索取缺失資料），並以 Cochrane RoB 2 評估 5 大偏誤領域。",
+        realCase: {
+          text: "（模擬情境）針對未報二分人數的 Study G 與 Study K 正式寄信向通訊作者索取原始數據（未獲回覆標記 NR，絕不腦補插補）。多臂試驗 Study D（兩種氣囊壓力 × 兩種氣囊形狀共四組）依 Cochrane Handbook 多臂試驗規則合併為單一比較組。12 篇模擬 RCT 之 RoB 2 評定：<strong>3 篇低風險 (25.0%)、6 篇部分疑慮 (50.0%)、3 篇高風險 (25.0%)</strong>。",
+          chartId: "chartRobGrade",
+          chartLabel: "🚦 開啟圖 4：RoB 2 交通號誌圖範例"
+        },
+        checklist: [
+          "建立標準化萃取表並留存原文逐字佐證（Verbatim Grounding）。",
+          "多臂試驗依 Cochrane 規範合併組別，避免重複計算共享對照組。",
+          "針對 5 大領域（D1–D5）完成 RoB 2 評讀並繪製交通號誌圖與摘要長條圖。"
+        ],
+        tools: ["Cochrane RoB 2", "多臂試驗合併規則", "向原作者索取缺失資料"],
+        pitfall: "因氣囊外觀在插管時無法對麻醉醫師施盲，若盲目在 D2 全部判高風險會失真；本案建立「只要伴隨治療標準化，D2 不降級，重點嚴審 D4 盲法評估者」的合理裁決規則。",
+        teachTip: "帶學生看 RoB 2 交通號誌圖：只要單一領域出現紅燈（如 D3 遺漏或 D4 未盲法），Overall 就會直接判紅燈（High risk）！"
+      },
+      {
+        id: 6,
+        badgeColor: { bg: "#ede9fe", text: "#7c3aed" },
+        title: "統合分析統計與森林圖",
+        en: "Step 6: Meta-Analysis, Forest Plot, Subgroup & Sensitivity",
+        goal: "於 R (metafor) 執行隨機效應統合分析，檢視異質性、預測區間、亞組交互作用、留一法與缺漏證據偏誤。",
+        realCase: {
+          text: "（模擬數據）主要 24h 分析（6 篇，5 篇具資訊，n = 536）：REML 隨機效應 <strong>RR = 0.72 (95% CI 0.56–0.92, Z = −2.67, P = 0.0075)</strong>，τ² = 0、Q = 3.75 (df = 4, P = 0.440)、I² = 0.0%，ARR = 10.3%，<strong>NNT = 10</strong>；留一法排除 Study A 得 RR 0.79 [0.57, 1.11] (P = 0.1762)。擺位亞組分析：仰臥中立位 RR 0.63 [0.48, 0.84] vs 非中立體位 RR 1.01 [0.63, 1.62]，但 <strong>Q_M = 2.83, P_interaction = 0.0927</strong> 未達顯著。因 k = 5 &lt; 10，不做 Egger 檢定而改用 <strong>ROB-ME</strong>。",
+          chartId: "chartForest",
+          chartLabel: "🌲 開啟圖 2 & 3：森林圖與亞組範例"
+        },
+        checklist: [
+          "主要模型採 REML 隨機效應，並以 HKSJ 與 Mantel-Haenszel 固定效應做敏感度驗證。",
+          "正確處理雙零試驗（Study D 於 RR 主分析不貢獻權重，另報 RD 與加 0.5 校正）。",
+          "執行留一法（Leave-one-out）檢查結果是否過度依賴單一大型試驗（如 Study A 佔 46.25% 權重）。",
+          "當 k &lt; 10 時不硬做漏斗圖檢定，改採 Cochrane ROB-ME 架構評估缺漏證據。"
+        ],
+        tools: ["R (metafor 5.2.1)", "REML + HKSJ", "Forest Plot", "Cochrane ROB-ME"],
+        pitfall: "兩大經典誤區：(1) 看到亞組一組顯著、一組不顯著就宣稱兩組有差（沒看 P_interaction）；(2) 只有 5 篇試驗還硬跑 Egger's test。",
+        teachTip: "直接切換到「圖 2 森林圖」並開啟黃色按鈕「森林圖構造拆解」，再切「圖 3 亞組分析」講解 P_interaction = 0.0927，教學效果滿分！"
+      },
+      {
+        id: 7,
+        badgeColor: { bg: "#d1fae5", text: "#059669" },
+        title: "GRADE 證據品質評估",
+        en: "Step 7: GRADE Certainty of Evidence & SoF Table",
+        goal: "針對每一個臨床結局，從 5 大降級領域綜合評定證據確定性，並將相對風險轉化為臨床易懂的絕對風險差與 NNT。",
+        realCase: {
+          text: "（模擬示範）採統一 25% RRR（RR 0.75）臨床門檻：<strong>24h 喉痛（對照組 36.6%、RR 0.72 [0.56–0.92]、ARR −10.3%、NNT 10、n = 536）、PACU 喉痛 (NNT 8)、6h 喉痛 (NNT 6)</strong> 均評為 <strong>中等品質 (⊕⊕⊕◯)</strong>（因未達 OIS 或 95% CI 跨過 0.75 門檻且對排除最大試驗敏感，不精確性降 1 級）；聲音沙啞與吞嚥困難為 <strong>低品質 (⊕⊕◯◯)</strong>。",
+          chartId: "chartRobGrade",
+          chartLabel: "🏅 開啟圖 4：GRADE SoF 表範例"
+        },
+        checklist: [
+          "以「單一結局」為單位逐一評定（5 大降級領域：RoB、不一致性、間接性、不精確性、發表偏誤）。",
+          "以獨立於觀察效應量之常規門檻計算最佳資訊量（OIS），避免循環論證。",
+          "在 SoF 表同時呈現對照組基線風險、RR、ARR 與 NNT。"
+        ],
+        tools: ["GRADE 架構", "SoF Table", "OIS (最佳資訊量)", "NNT 換算"],
+        pitfall: "誤以為「P &lt; 0.001 就是高品質證據」——本模擬範例 6h 喉痛 P &lt; 0.001，仍因不精確性（未達 OIS）謹慎降為中等品質！",
+        teachTip: "用 Table 2 教學生看 NNT：每使用 10 支錐形氣囊氣管內管（相較圓柱形），就能幫 1 位病人免於術後 24 小時喉嚨痛，臨床醫師立刻聽懂！"
+      },
+      {
+        id: 8,
+        badgeColor: { bg: "#f1f5f9", text: "#1e293b" },
+        title: "論文撰寫與透明揭露投稿",
+        en: "Step 8: Manuscript Writing, Deviations & AI Transparency",
+        goal: "完成符合 PRISMA 2020 的結構化論文，誠實聲明所有計畫書偏離、利益衝突與 AI 輔助分工。",
+        realCase: {
+          text: "（教學示範）論文應在 Methods 首段逐條公開列出<strong>與 PROSPERO 計畫書 (CRD420261566735) 之所有偏離與調適</strong>（例如：等待原作者回覆之期限、擺位亞組定義擴充、利益迴避範圍等），並依 ICMJE/COPE 指引撰寫完整「人工智慧工具輔助聲明」，明確界定人機權責。"
+        },
+        checklist: [
+          "逐項核對 PRISMA 2020 27 項檢核表，確保摘要、內文、表格與森林圖數字 100% 一致。",
+          "透明聲明所有與 PROSPERO 計畫書的偏離（Protocol Deviations）與事後分析歸類。",
+          "撰寫嚴謹的限制段（如氣囊材質差異之外推性、納入試驗地域集中、敏感度分析限制）與 AI 輔助揭露。"
+        ],
+        tools: ["PRISMA 2020 Checklist", "Protocol-to-Manuscript Diff", "ICMJE AI 聲明"],
+        pitfall: "把事後新增的敏感度分析偷偷寫成事前規劃，或隱瞞與 PROSPERO 註冊書的差異——現代審稿人一定會點開 PROSPERO 原件逐條比對！",
+        teachTip: "告訴學員：承認限制與透明揭露偏離並不會扣分，反而會讓頂尖期刊審稿人對你的科學誠信高度信任！"
+      }
+    ];
+
+    // ================= 2. FOREST PLOT SVG BUILDER =================
+    function buildForestSVG(row, opts = {}) {
+      const w = 310, h = 34;
+      const minLog = Math.log10(opts.minVal || 0.1);
+      const maxLog = Math.log10(opts.maxVal || 10);
+      const padL = 16, padR = 16;
+      const toX = val => padL + ((Math.log10(val) - minLog) / (maxLog - minLog)) * (w - padL - padR);
+      const nullX = toX(1.0);
+
+      let svg = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block; margin:0 auto;">`;
+      // Null vertical dashed line
+      svg += `<line x1="${nullX}" y1="0" x2="${nullX}" y2="${h}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+
+      if (row.type === "study" && row.rr !== null) {
+        const color = row.color || "#1d4ed8";
+        const xEst = toX(row.rr);
+        const rawLo = toX(Math.max(row.lo, opts.minVal || 0.1));
+        const rawHi = toX(Math.min(row.hi, opts.maxVal || 10));
+        const clampedLo = row.lo < (opts.minVal || 0.1);
+        const clampedHi = row.hi > (opts.maxVal || 10);
+
+        // Whisker line
+        svg += `<line x1="${rawLo}" y1="${h/2}" x2="${rawHi}" y2="${h/2}" stroke="${color}" stroke-width="2"/>`;
+        if (clampedLo) {
+          svg += `<polygon points="${rawLo-6},${h/2} ${rawLo+2},${h/2-4} ${rawLo+2},${h/2+4}" fill="${color}"/>`;
+        } else {
+          svg += `<line x1="${rawLo}" y1="${h/2-5}" x2="${rawLo}" y2="${h/2+5}" stroke="${color}" stroke-width="1.8"/>`;
+        }
+        if (clampedHi) {
+          svg += `<polygon points="${rawHi+6},${h/2} ${rawHi-2},${h/2-4} ${rawHi-2},${h/2+4}" fill="${color}"/>`;
+        } else {
+          svg += `<line x1="${rawHi}" y1="${h/2-5}" x2="${rawHi}" y2="${h/2+5}" stroke="${color}" stroke-width="1.8"/>`;
+        }
+
+        // Square proportional to weight
+        const sz = Math.max(6, Math.min(16, 4.5 + Math.sqrt(row.weight) * 1.45));
+        svg += `<rect x="${xEst - sz/2}" y="${h/2 - sz/2}" width="${sz}" height="${sz}" rx="1.5" fill="${color}"/>`;
+      } else if (row.type === "diamond") {
+        const color = row.color || "#be123c";
+        const xEst = toX(row.rr);
+        const xLo = toX(row.lo);
+        const xHi = toX(row.hi);
+        const cy = row.pi ? 12 : h / 2;
+        svg += `<polygon points="${xLo},${cy} ${xEst},${cy-7} ${xHi},${cy} ${xEst},${cy+7}" fill="${color}"/>`;
+        if (row.pi) {
+          const pLo = toX(row.pi[0]);
+          const pHi = toX(row.pi[1]);
+          svg += `<line x1="${pLo}" y1="26" x2="${pHi}" y2="26" stroke="${color}" stroke-width="2"/>`;
+          svg += `<line x1="${pLo}" y1="22" x2="${pLo}" y2="30" stroke="${color}" stroke-width="1.8"/>`;
+          svg += `<line x1="${pHi}" y1="22" x2="${pHi}" y2="30" stroke="${color}" stroke-width="1.8"/>`;
+        }
+      } else if (row.type === "axis") {
+        const ticks = opts.ticks || [0.1, 0.2, 0.5, 1, 2, 5, 10];
+        svg = `<svg width="${w}" height="46" viewBox="0 0 ${w} 46" style="display:block; margin:0 auto;">`;
+        svg += `<line x1="${padL}" y1="10" x2="${w-padR}" y2="10" stroke="#334155" stroke-width="1.3"/>`;
+        ticks.forEach(t => {
+          const tx = toX(t);
+          svg += `<line x1="${tx}" y1="6" x2="${tx}" y2="14" stroke="#334155" stroke-width="1.2"/>`;
+          svg += `<text x="${tx}" y="25" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="700">${t}</text>`;
+        });
+        svg += `<text x="${nullX - 10}" y="41" text-anchor="end" font-size="9.5" fill="#0f766e" font-weight="800">← Favours Tapered Cuff</text>`;
+        svg += `<text x="${nullX + 10}" y="41" text-anchor="start" font-size="9.5" fill="#be123c" font-weight="800">Favours Cylindrical Cuff →</text>`;
+      }
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // Populate Fig 2 (Primary 24h POST)
+    const fig2Rows = [
+      { type: "study", name: "Study A (2024)", year: "2024", t: "28 / 80 (35.0%)", c: "44 / 80 (55.0%)", weight: 46.25, rr: 0.64, lo: 0.44, hi: 0.91, text: "0.64 [0.44, 0.91]" },
+      { type: "study", name: "Study B (2022)", year: "2022", t: "19 / 75 (25.3%)", c: "29 / 75 (38.7%)", weight: 25.59, rr: 0.66, lo: 0.40, hi: 1.06, text: "0.66 [0.40, 1.06]" },
+      { type: "study", name: "Study C (2021)", year: "2021", t: "1 / 20 (5.0%)", c: "4 / 20 (20.0%)", weight: 1.35, rr: 0.25, lo: 0.03, hi: 2.05, text: "0.25 [0.03, 2.05]" },
+      { type: "study", name: "Study D (2020)", year: "2020", t: "0 / 35 (0.0%)", c: "0 / 35 (0.0%)", weight: 0.0, rr: null, text: "<em>Not estimable</em>" },
+      { type: "study", name: "Study E (2019)", year: "2019", t: "14 / 30 (46.7%)", c: "13 / 30 (43.3%)", weight: 18.94, rr: 1.08, lo: 0.62, hi: 1.89, text: "1.08 [0.62, 1.89]" },
+      { type: "study", name: "Study F (2017)", year: "2017", t: "7 / 28 (25.0%)", c: "8 / 28 (28.6%)", weight: 7.87, rr: 0.88, lo: 0.37, hi: 2.09, text: "0.88 [0.37, 2.09]" },
+      { type: "diamond", name: "Total (REML, n = 536)<br><small style='font-weight:600;color:#64748b;'>95% CI (τ² = 0 → PI = CI)</small>", year: "—", t: "69 / 268 (25.7%)", c: "98 / 268 (36.6%)", weight: 100.0, wtxt: "100.0%", rr: 0.72, lo: 0.56, hi: 0.92, text: "0.72 [0.56, 0.92]<br><small style='font-weight:600;color:#64748b;'>Z = −2.67, P = 0.0075</small>", isTotal: true }
+    ];
+
+    document.getElementById("forestBody").innerHTML = fig2Rows.map(r => `
+      <tr class="${r.isTotal ? 'total-row' : ''}">
+        <td><strong>${r.name}</strong></td>
+        <td>${r.year}</td>
+        <td>${r.t}</td>
+        <td>${r.c}</td>
+        <td>${r.wtxt || r.weight.toFixed(2) + "%"}</td>
+        <td>${buildForestSVG(r, { minVal: 0.1, maxVal: 10 })}</td>
+        <td><strong>${r.text}</strong></td>
+      </tr>
+    `).join("") + `
+      <tr>
+        <td colspan="5"></td>
+        <td>${buildForestSVG({ type: "axis" }, { minVal: 0.1, maxVal: 10, ticks: [0.1, 0.2, 0.5, 1, 2, 5, 10] })}</td>
+        <td></td>
+      </tr>
+    `;
+
+    // Populate Fig 3 (Subgroup)
+    const sgOpts = { minVal: 0.1, maxVal: 5, ticks: [0.2, 0.5, 1, 2, 5] };
+    const fig3Rows = [
+      { subhead: true, label: "1. 常規仰臥中立位 Supine / Neutral Surgical Position (Study A–D, k = 4; 3 estimable, n = 420)" },
+      { type: "study", color: "#0284c7", name: "Study A (2024)", pos: "Supine / Neutral", t: "28/80 (35.0%)", c: "44/80 (55.0%)", weight: 46.25, rr: 0.64, lo: 0.44, hi: 0.91, text: "0.64 [0.44, 0.91]" },
+      { type: "study", color: "#0284c7", name: "Study B (2022)", pos: "Supine / Neutral", t: "19/75 (25.3%)", c: "29/75 (38.7%)", weight: 25.59, rr: 0.66, lo: 0.40, hi: 1.06, text: "0.66 [0.40, 1.06]" },
+      { type: "study", color: "#0284c7", name: "Study C (2021)", pos: "Supine / Neutral", t: "1/20 (5.0%)", c: "4/20 (20.0%)", weight: 1.35, rr: 0.25, lo: 0.03, hi: 2.05, text: "0.25 [0.03, 2.05]" },
+      { type: "study", color: "#0284c7", name: "Study D (2020)", pos: "Supine / Neutral", t: "0/35 (0.0%)", c: "0/35 (0.0%)", weight: 0.0, rr: null, text: "<em>Not estimable</em>" },
+      { type: "diamond", color: "#0369a1", subtotal: true, name: "Subtotal (仰臥中立位)", pos: "P = 0.0016, I² = 0.0%", t: "48/210 (22.9%)", c: "77/210 (36.7%)", weight: 73.2, wtxt: "73.2%", rr: 0.63, lo: 0.48, hi: 0.84, text: "0.63 [0.48, 0.84]" },
+
+      { subhead: true, amber: true, label: "2. 非中立體位 Non-Neutral Positions: Head-Neck Extension / Lateral (Study E–F, k = 2, n = 116)" },
+      { type: "study", color: "#d97706", name: "Study E (2019)", pos: "Head-Neck Ext.", t: "14/30 (46.7%)", c: "13/30 (43.3%)", weight: 18.94, rr: 1.08, lo: 0.62, hi: 1.89, text: "1.08 [0.62, 1.89]" },
+      { type: "study", color: "#d97706", name: "Study F (2017)", pos: "Lateral Position", t: "7/28 (25.0%)", c: "8/28 (28.6%)", weight: 7.87, rr: 0.88, lo: 0.37, hi: 2.09, text: "0.88 [0.37, 2.09]" },
+      { type: "diamond", color: "#b45309", subtotal: true, name: "Subtotal (非中立體位)", pos: "P = 0.9564, I² = 0.0%", t: "21/58 (36.2%)", c: "21/58 (36.2%)", weight: 26.8, wtxt: "26.8%", rr: 1.01, lo: 0.63, hi: 1.62, text: "1.01 [0.63, 1.62]" },
+
+      { type: "diamond", color: "#be123c", isTotal: true, name: "Total Overall (k = 6, n = 536)", pos: "P = 0.0075, I² = 0.0%", t: "69/268 (25.7%)", c: "98/268 (36.6%)", weight: 100.0, wtxt: "100.0%", rr: 0.72, lo: 0.56, hi: 0.92, text: "0.72 [0.56, 0.92]" }
+    ];
+
+    document.getElementById("subgroupBody").innerHTML = fig3Rows.map(r => {
+      if (r.subhead) {
+        return `<tr class="subhead ${r.amber ? 'amber' : ''}"><td colspan="7">${r.label}</td></tr>`;
+      }
+      const cls = r.isTotal ? "total-row" : (r.subtotal ? "subtotal" : "");
+      return `
+        <tr class="${cls}">
+          <td><strong>${r.name}</strong></td>
+          <td>${r.pos}</td>
+          <td>${r.t}</td>
+          <td>${r.c}</td>
+          <td>${r.wtxt || r.weight.toFixed(2) + "%"}</td>
+          <td>${buildForestSVG(r, sgOpts)}</td>
+          <td><strong>${r.text}</strong></td>
+        </tr>
+      `;
+    }).join("") + `
+      <tr>
+        <td colspan="5"></td>
+        <td>${buildForestSVG({ type: "axis" }, sgOpts)}</td>
+        <td></td>
+      </tr>
+    `;
+
+    // ================= 3. ROB 2 TRAFFIC LIGHT & SUMMARY BARS =================
+    const robStudies = [
+      // 12 simulated RCTs (Study A–L); Overall = worst domain judgement
+      ["Study A (2024)", "L", "L", "L", "L", "L", "L"],
+      ["Study B (2022)", "L", "L", "L", "L", "L", "L"],
+      ["Study C (2021)", "S", "L", "L", "L", "S", "S"],
+      ["Study D (2020)", "S", "S", "H", "L", "S", "H"],
+      ["Study E (2019)", "S", "S", "L", "H", "S", "H"],
+      ["Study F (2017)", "L", "L", "L", "L", "L", "L"],
+      ["Study G (2023)", "S", "L", "L", "L", "S", "S"],
+      ["Study H (2021)", "S", "L", "S", "L", "S", "S"],
+      ["Study I (2018)", "S", "S", "L", "L", "S", "S"],
+      ["Study J (2016)", "L", "L", "L", "L", "S", "S"],
+      ["Study K (2015)", "S", "L", "L", "L", "S", "S"],
+      ["Study L (2012)", "S", "S", "H", "L", "S", "H"]
+    ];
+
+    const dotHtml = code => {
+      if (code === "L") return `<span class="rob-dot rob-low" title="Low risk">+</span>`;
+      if (code === "S") return `<span class="rob-dot rob-some" title="Some concerns">?</span>`;
+      return `<span class="rob-dot rob-high" title="High risk">−</span>`;
+    };
+
+    document.getElementById("robBody").innerHTML = robStudies.map(row => `
+      <tr>
+        <td>${row[0]}</td>
+        <td>${dotHtml(row[1])}</td>
+        <td>${dotHtml(row[2])}</td>
+        <td>${dotHtml(row[3])}</td>
+        <td>${dotHtml(row[4])}</td>
+        <td>${dotHtml(row[5])}</td>
+        <td style="border-left:1.5px dashed #cbd5e1;">${dotHtml(row[6])}</td>
+      </tr>
+    `).join("");
+
+    // Domain percentages are derived from robStudies so bars always match the traffic-light rows.
+    const robLabels = ["D1: 隨機分配過程", "D2: 偏離既定介入", "D3: 遺漏結局數據", "D4: 結局測量偏誤", "D5: 選擇性通報", "Overall 整體偏差風險"];
+    const nRob = robStudies.length;
+    const pct = n => Math.round((n / nRob) * 1000) / 10;
+    const robCounts = robLabels.map((label, i) => {
+      const col = robStudies.map(r => r[i + 1]);
+      return { label, nl: col.filter(x => x === "L").length, ns: col.filter(x => x === "S").length, nh: col.filter(x => x === "H").length };
+    });
+    const robDomains = robCounts.map(d => ({ label: d.label, l: pct(d.nl), s: pct(d.ns), h: pct(d.nh) }));
+    const ov = robCounts[robCounts.length - 1];
+    document.getElementById("robLegend").innerHTML = `
+      <span style="color:#15803d;">● 低風險 Low (${ov.nl} 篇, ${pct(ov.nl).toFixed(1)}%)</span>
+      <span style="color:#d97706;">● 部分疑慮 Some concerns (${ov.ns} 篇, ${pct(ov.ns).toFixed(1)}%)</span>
+      <span style="color:#dc2626;">● 高風險 High (${ov.nh} 篇, ${pct(ov.nh).toFixed(1)}%)</span>`;
+
+    document.getElementById("robBars").innerHTML = robDomains.map(d => `
+      <div class="bar-row">
+        <div class="bar-label"><span>${d.label}</span></div>
+        <div class="bar-track">
+          ${d.l ? `<div class="bar-seg" style="width:${d.l}%; background:#15803d;">${d.l}%</div>` : ""}
+          ${d.s ? `<div class="bar-seg" style="width:${d.s}%; background:#f59e0b;">${d.s}%</div>` : ""}
+          ${d.h ? `<div class="bar-seg" style="width:${d.h}%; background:#dc2626;">${d.h}%</div>` : ""}
+        </div>
+      </div>
+    `).join("");
+
+    // ================= 4. INTERACTIVE STATE & NAVIGATION =================
+    let currentStep = 1;
+    let spotlightOn = false;
+
+    const flowPanel = document.getElementById("flowPanel");
+    const nodeCards = document.querySelectorAll(".node-card");
+    const detailBadge = document.getElementById("detailBadge");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailEn = document.getElementById("detailEn");
+    const detailBody = document.getElementById("detailBody");
+    const progressFill = document.getElementById("progressFill");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const btnPrevTop = document.getElementById("btnPrevTop");
+    const btnNextTop = document.getElementById("btnNextTop");
+    const btnSpotlight = document.getElementById("btnSpotlight");
+
+    function switchMainView(viewId) {
+      document.querySelectorAll(".main-tab").forEach(t => t.classList.toggle("active", t.dataset.view === viewId));
+      document.querySelectorAll(".view-section").forEach(v => v.classList.toggle("active", v.id === viewId));
+    }
+
+    function openChartInGallery(chartId) {
+      switchMainView("galleryView");
+      document.querySelectorAll(".sub-tab").forEach(t => t.classList.toggle("active", t.dataset.chart === chartId));
+      document.querySelectorAll(".chart-card").forEach(c => c.classList.toggle("active", c.id === chartId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.openStepFromGallery = function(stepNum) {
+      switchMainView("flowView");
+      renderStep(stepNum);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    function renderStep(stepNum) {
+      currentStep = Math.max(1, Math.min(STEPS.length, stepNum));
+      const data = STEPS[currentStep - 1];
+
+      nodeCards.forEach(card => card.classList.toggle("active", Number(card.dataset.step) === currentStep));
+
+      detailBadge.textContent = `STEP ${data.id} / ${STEPS.length}`;
+      detailBadge.style.background = data.badgeColor.bg;
+      detailBadge.style.color = data.badgeColor.text;
+      detailTitle.textContent = data.title;
+      detailEn.textContent = data.en;
+      progressFill.style.width = `${(currentStep / STEPS.length) * 100}%`;
+
+      btnPrev.disabled = btnPrevTop.disabled = currentStep === 1;
+      btnNext.disabled = btnNextTop.disabled = currentStep === STEPS.length;
+
+      const chartBtn = data.realCase.chartId
+        ? `<button class="jump-fig-btn" onclick="openChartInGallery('${data.realCase.chartId}')">${data.realCase.chartLabel}</button>`
+        : "";
+
+      detailBody.innerHTML = `
+        <div class="section-block">
+          <div class="section-heading">🎯 核心目標 (Objective)</div>
+          <div class="goal-box">${data.goal}</div>
+        </div>
+
+        <div class="section-block">
+          <div class="real-case-box">
+            <div class="real-case-header">
+              <span class="real-case-title">📚 教學範例（公開 PROSPERO 計畫書 + 模擬數據）</span>
+              ${chartBtn}
+            </div>
+            <div>${data.realCase.text}</div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-heading">✅ 實作步驟檢核清單</div>
+          <ul class="checklist">
+            ${data.checklist.map(item => `<li><span class="check-icon">✓</span><span>${item}</span></li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <div class="section-heading">🛠️ 工具與國際標準</div>
+          <div class="tool-grid">${data.tools.map(t => `<span class="tool-badge">${t}</span>`).join("")}</div>
+        </div>
+
+        <div class="section-block">
+          <div class="pitfall-box"><strong>⚠️ 常見研究雷區</strong>${data.pitfall}</div>
+        </div>
+
+        <div class="section-block">
+          <div class="teach-box"><strong>🎓 講師教學小撇步</strong>${data.teachTip}</div>
+        </div>
+      `;
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".main-tab").forEach(tab => {
+      tab.addEventListener("click", () => switchMainView(tab.dataset.view));
+    });
+
+    document.querySelectorAll(".sub-tab").forEach(tab => {
+      tab.addEventListener("click", () => openChartInGallery(tab.dataset.chart));
+    });
+
+    nodeCards.forEach(card => card.addEventListener("click", () => renderStep(Number(card.dataset.step))));
+    btnPrev.addEventListener("click", () => renderStep(currentStep - 1));
+    btnNext.addEventListener("click", () => renderStep(currentStep + 1));
+    btnPrevTop.addEventListener("click", () => { switchMainView("flowView"); renderStep(currentStep - 1); });
+    btnNextTop.addEventListener("click", () => { switchMainView("flowView"); renderStep(currentStep + 1); });
+
+    btnSpotlight.addEventListener("click", () => {
+      spotlightOn = !spotlightOn;
+      flowPanel.classList.toggle("spotlight-mode", spotlightOn);
+      btnSpotlight.classList.toggle("btn-active", spotlightOn);
+      btnSpotlight.textContent = spotlightOn ? "💡 關閉聚焦" : "🔦 簡報聚焦";
+    });
+
+    document.getElementById("btnAnatomy").addEventListener("click", function() {
+      const box = document.getElementById("anatomyLegend");
+      const open = box.classList.toggle("show");
+      this.textContent = open ? "🔼 隱藏「森林圖構造拆解」標註" : "🔍 顯示「森林圖構造拆解」教學標註";
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("flowView").classList.contains("active")) return;
+      if (e.key === "ArrowRight") renderStep(currentStep + 1);
+      if (e.key === "ArrowLeft") renderStep(currentStep - 1);
+    });
+
+    window.openChartInGallery = openChartInGallery;
+    renderStep(1);
+  </script>
+</body>
+</html>
